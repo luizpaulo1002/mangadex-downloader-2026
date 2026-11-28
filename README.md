@@ -1,0 +1,1 @@
+# mangadex-downloader-2026
