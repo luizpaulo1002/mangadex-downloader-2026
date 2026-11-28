@@ -69,6 +69,10 @@ mdx download "https://mangadex.org/chapter/<CHAPTER_UUID>"
 
 # Baixar todos os mangás de uma lista customizada / Custom list / カスタムリスト
 mdx download "https://mangadex.org/list/<LIST_UUID>" -l en
+
+# Juntar capítulos .cbz em um único .cbz por volume / Merge CBZ by volume / 巻ごとにCBZを結合
+mdx merge-volumes ".\downloads\Yotsuba&!"
+mdx merge-volumes ".\downloads\Yotsuba&!" -o ".\Volumes" --delete-chapters
 ```
 
 ---

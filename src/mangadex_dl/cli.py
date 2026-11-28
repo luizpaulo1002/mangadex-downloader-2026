@@ -20,6 +20,7 @@ from mangadex_dl.config import USER_AGENT, load_config
 from mangadex_dl.downloader import MangaDownloader
 from mangadex_dl.filters import filter_chapters
 from mangadex_dl.models import FilterOptions, OutputFormat
+from mangadex_dl.packer import merge_cbz_by_volume
 from mangadex_dl.url_parser import parse_target
 
 app = typer.Typer(
@@ -334,6 +335,32 @@ def library(
     except (MangaDexAPIError, AuthError) as exc:
         console.print(f"[bold red]Error:[/bold red] {exc}")
         raise typer.Exit(code=1)
+
+
+@app.command("merge-volumes")
+def merge_volumes(
+    manga_dir: Path = typer.Argument(..., help="Path to the manga folder containing chapter .cbz files."),
+    output: Optional[Path] = typer.Option(None, "-o", "--output", help="Output folder for merged volume .cbz files (default: <manga_dir>/Volumes)."),
+    delete_chapters: bool = typer.Option(False, "--delete-chapters", help="Delete individual chapter .cbz files after merging."),
+) -> None:
+    """Merge individual chapter .cbz files into one .cbz per volume."""
+    try:
+        created = merge_cbz_by_volume(
+            manga_dir=manga_dir,
+            output_dir=output,
+            delete_chapters=delete_chapters,
+        )
+    except FileNotFoundError as exc:
+        console.print(f"[bold red]Error:[/bold red] {exc}")
+        raise typer.Exit(code=1)
+
+    if not created:
+        console.print(f"[yellow]No .cbz files found in {manga_dir}[/yellow]")
+        return
+
+    console.print(f"[bold green]Merged {len(created)} volume(s):[/bold green]")
+    for vol_path in created:
+        console.print(f"  [cyan]- {vol_path}[/cyan]")
 
 
 if __name__ == "__main__":
