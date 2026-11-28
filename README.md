@@ -1,4 +1,4 @@
-# mangadex-dl
+# mangadex-dowloader-2026
 
 Downloader moderno e assíncrono para MangaDex (API v5), inspirado no `mansuf/mangadex-downloader`, construído com `httpx`, `typer`, `rich` e `pydantic`.
 
